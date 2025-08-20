@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ห้องสมุดเทคโนโลยี ดอกคำใต้วิทยาคม</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Sarabun', sans-serif;
+    background: linear-gradient(135deg, #a98cff, #f0e68c);
+    color: #3a0058;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  header {
+    background: #5a2ea6;
+    color: #fff9a1;
+    padding: 15px 25px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 8px rgb(90 46 166 / 0.6);
+    flex-shrink: 0;
+  }
+  #logoImg {
+    height: 48px;
+    border-radius: 8px;
+    background: white;
+    padding: 4px;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.15);
+  }
+
+  nav {
+    background: #7644e1;
+    display: flex;
+    gap: 2px;
+    box-shadow: 0 3px 6px rgb(118 68 225 / 0.7);
+    flex-shrink: 0;
+  }
+  nav button {
+    flex-grow: 1;
+    padding: 14px 0;
+    background: #7644e1;
+    border: none;
+    color: #fff9a1;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: background 0.25s ease, color 0.25s ease;
+    border-radius: 0;
+    letter-spacing: 0.04em;
+  }
+  nav button:hover, nav button.active {
+    background: #a398ff;
+    color: #2e0053;
+    font-weight: 800;
+  }
+
+  main {
+    flex-grow: 1;
+    padding: 30px 25px 50px;
+    background: #f4efff;
+    overflow-y: auto;
+  }
+
+  section {
+    display: none;
+    animation: fadeInSection 0.4s ease forwards;
+    max-width: 1100px;
+    margin: auto;
+  }
+  section.active {
+    display: block;
+  }
+
+  @keyframes fadeInSection {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  h2, h3 {
+    color: #5a2ea6;
+    margin-bottom: 16px;
+  }
+
+  form {
+    max-width: 420px;
+    margin-bottom: 30px;
+  }
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #3a0058;
+  }
+  input[type=text], input[type=password], select, input[type=date], input[type=month] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 2px solid #a398ff;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    transition: border-color 0.3s ease;
+  }
+  input[type=text]:focus, input[type=password]:focus, select:focus,
+  input[type=date]:focus, input[type=month]:focus {
+    outline: none;
+    border-color: #5a2ea6;
+    box-shadow: 0 0 6px #5a2ea6aa;
+  }
+
+  input[type=submit], button {
+    background: #5a2ea6;
+    color: #fff9a1;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 10px #5a2ea6cc;
+  }
+  input[type=submit]:hover, button:hover {
+    background: #412075;
+    box-shadow: 0 6px 15px #412075cc;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin-top: 20px;
+  }
+  th, td {
+    padding: 14px 10px;
+    text-align: center;
+  }
+  th {
+    background: #9b89ff;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+  tbody tr {
+    background: #e6e1ff;
+    border-radius: 10px;
+    box-shadow: inset 0 -2px 3px #b9aaff66;
+    transition: background 0.3s ease;
+  }
+  tbody tr:hover {
+    background: #c9bfff;
+  }
+  tbody td {
+    border-bottom: 1px solid #d6cfff;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .summary-box {
+    background: #dcd6ff;
+    border: 2px solid #8f7fff;
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #4a3280;
+    box-shadow: 0 4px 14px #8f7fff88;
+    max-width: 600px;
+  }
+
+  #logoUploader {
+    padding: 6px 0;
+  }
+
+  .status-msg {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #5a2ea6;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    main {
+      padding: 20px 15px 30px;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    nav {
+      flex-direction: column;
+    }
+    nav button {
+      padding: 12px 0;
+      font-size: 1rem;
+    }
+    table, thead, tbody, th, td, tr {
+      display: block;
+    }
+    thead tr {
+      display: none;
+    }
+    tbody tr {
+      margin-bottom: 15px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #9b89ff88;
+      padding: 12px 15px;
+      background: #fff;
+    }
+    tbody td {
+      border: none;
+      text-align: right;
+      font-size: 1rem;
+      padding-left: 50%;
+      position: relative;
+    }
+    tbody td::before {
+      position: absolute;
+      left: 15px;
+      width: 45%;
+      white-space: nowrap;
+      font-weight: 700;
+      color: #5a2ea6;
+      content: attr(data-label);
+      text-align: left;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img id="logoImg" src="" alt="โลโก้ห้องสมุด" />
+  ห้องสมุดเฉลิมพระเกียรติกาญจนาภิเษก โรงเรียนดอกคำใต้วิทยาคม
+</header>
+
+<nav>
+  <button class="tabBtn active" data-tab="student">ลงชื่อเข้าใช้</button>
+  <button class="tabBtn" data-tab="adminLogin">เข้าสู่ระบบแอดมิน</button>
+  <button class="tabBtn" data-tab="adminAddStudent" style="display:none">เพิ่มนักเรียน</button>
+  <button class="tabBtn" data-tab="adminReport" style="display:none">รายงานสรุป</button>
+  <button class="tabBtn" data-tab="adminLogo" style="display:none">อัปโหลดโลโก้</button>
+  <button class="tabBtn" data-tab="adminChangePassword" style="display:none">เปลี่ยนรหัสผ่านแอดมิน</button>
+</nav>
+
+<main>
+  <!-- หน้า นักเรียนลงชื่อเข้าใช้ -->
+  <section id="student" class="active">
+    <h2>ลงชื่อเข้าใช้ห้องสมุด</h2>
+    <form id="studentLoginForm">
+      <label for="studentIdInput">กรอกรหัสประจำตัวนักเรียน</label>
+      <input type="text" id="studentIdInput" maxlength="10" required />
+      <input type="submit" value="ลงชื่อเข้าใช้" />
+    </form>
+
+    <h3>รายชื่อผู้เข้าใช้ล่าสุด (แสดง 10 คน)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ลำดับ</th>
+          <th>ชื่อ</th>
+          <th>ระดับชั้น</th>
+          <th>เวลาเข้า</th>
+        </tr>
+      </thead>
+      <tbody id="recentEntriesTableBody"></tbody>
+    </table>
+  </section>
+
+  <!-- หน้า แอดมินล็อกอิน -->
+  <section id="adminLogin">
+    <h2>เข้าสู่ระบบแอดมิน</h2>
+    <form id="adminLoginForm">
+      <label for="adminPassword">กรุณากรอกรหัสผ่านแอดมิน</label>
+      <input type="password" id="adminPassword" required />
+      <input type="submit" value="เข้าสู่ระบบ" />
+    </form>
+    <p id="adminLoginStatus" class="status-msg"></p>
+  </section>
+
+  <!-- หน้า แอดมินเพิ่มนักเรียน -->
+  <section id="adminAddStudent">
+    <h2>เพิ่มข้อมูลนักเรียน</h2>
+    <form id="addStudentForm">
+      <label for="addStudentId">รหัสประจำตัวนักเรียน</label>
+      <input type="text" id="addStudentId" maxlength="10" required />
+
+      <label for="addStudentName">ชื่อนักเรียน</label>
+      <input type="text" id="addStudentName" required />
+
+      <label for="addStudentLevel">ระดับชั้น</label>
+      <select id="addStudentLevel" required>
+        <option value="">-- เลือกระดับชั้น --</option>
+        <option value="ม.1">ม.1</option>
+        <option value="ม.2">ม.2</option>
+        <option value="ม.3">ม.3</option>
+        <option value="ม.4">ม.4</option>
+        <option value="ม.5">ม.5</option>
+        <option value="ม.6">ม.6</option>
+      </select>
+      <input type="submit" value="เพิ่มนักเรียน" />
+    </form>
+  </section>
+
+  <!-- หน้า รายงานสรุป -->
+  <section id="adminReport">
+    <h2>รายงานสรุปการเข้าใช้ห้องสมุด</h2>
+
+    <label for="dailyDatePicker">เลือกวันที่ (รายวัน)</label>
+    <input type="date" id="dailyDatePicker" />
+
+    <div id="dailySummary" class="summary-box"></div>
+
+    <label for="monthlyMonthPicker">เลือกเดือน (รายเดือน)</label>
+    <input type="month" id="monthlyMonthPicker" />
+
+    <div id="monthlySummary" class="summary-box"></div>
+
+    <h3>ประวัติการเข้าใช้ทั้งหมด</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>เวลาเข้าใช้</th>
+          <th>รหัสนักเรียน</th>
+          <th>ชื่อ</th>
+          <th>ระดับชั้น</th>
+        </tr>
+      </thead>
+      <tbody id="allHistoryTableBody"></tbody>
+    </table>
+  </section>
+
+  <!-- หน้า อัปโหลดโลโก้ -->
+  <section id="adminLogo">
+    <h2>อัปโหลดโลโก้ห้องสมุด</h2>
+    <input type="file" id="logoUploader" accept="image/*" />
+    <p id="logoStatus" class="status-msg"></p>
+  </section>
+
+  <!-- หน้า เปลี่ยนรหัสผ่านแอดมิน -->
+  <section id="adminChangePassword">
+    <h2>เปลี่ยนรหัสผ่านแอดมิน</h2>
+    <form id="changePasswordForm">
+      <label for="currentAdminPassword">รหัสผ่านปัจจุบัน</label>
+      <input type="password" id="currentAdminPassword" required />
+
+      <label for="newAdminPassword">รหัสผ่านใหม่</label>
+      <input type="password" id="newAdminPassword" required />
+
+      <label for="confirmNewAdminPassword">ยืนยันรหัสผ่านใหม่</label>
+      <input type="password" id="confirmNewAdminPassword" required />
+
+      <input type="submit" value="เปลี่ยนรหัสผ่าน" />
+    </form>
+    <p id="changePasswordStatus" class="status-msg"></p>
+  </section>
+</main>
+
+<script>
+  // ตัวแปรสถานะล็อกอินแอดมิน
+  let isAdminLoggedIn = false;
+
+  // โหลดข้อมูลนักเรียน และประวัติใช้งานจาก localStorage
+  let studentsData = JSON.parse(localStorage.getItem("studentsData") || "{}");
+  let usageHistory = JSON.parse(localStorage.getItem("usageHistory") || "[]");
+  let logoBase64 = localStorage.getItem("libraryLogoBase64") || "";
+
+  // โหลดรหัสผ่านแอดมิน (default = admindkt)
+  let adminPasswordStored = localStorage.getItem("adminPassword");
+  if (!adminPasswordStored) {
+    adminPasswordStored = "admindkt";
+    localStorage.setItem("adminPassword", adminPasswordStored);
+  }
+
+  // แสดงโลโก้ถ้ามี
+  const logoImg = document.getElementById("logoImg");
+  function displayLogo() {
+    if (logoBase64) {
+      logoImg.src = logoBase64;
+    } else {
+      logoImg.src = "";
+      logoImg.alt = "โลโก้ห้องสมุด";
+    }
+  }
+  displayLogo();
+
+  // แท็บเมนู
+  const tabButtons = document.querySelectorAll("nav .tabBtn");
+  tabButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.style.display === "none") return;
+      showTab(btn.dataset.tab);
+    });
+  });
+
+  function showTab(tabName) {
+    document.querySelectorAll("main section").forEach(sec => {
+      sec.classList.remove("active");
+    });
+    const tabBtnActive = document.querySelector(`nav button[data-tab="${tabName}"]`);
+    tabButtons.forEach(b => b.classList.remove("active"));
+    if(tabBtnActive) tabBtnActive.classList.add("active");
+    const activeSection = document.getElementById(tabName);
+    if (activeSection) activeSection.classList.add("active");
+  }
+
+  // ฟังก์ชันบันทึกข้อมูล
+  function saveStudentsData() {
+    localStorage.setItem("studentsData", JSON.stringify(studentsData));
+  }
+  function saveUsageHistory() {
+    localStorage.setItem("usageHistory", JSON.stringify(usageHistory));
+  }
+
+  // หน้า นักเรียนลงชื่อเข้าใช้
+  const studentLoginForm = document.getElementById("studentLoginForm");
+  const studentIdInput = document.getElementById("studentIdInput");
+  const recentEntriesTableBody = document.getElementById("recentEntriesTableBody");
+
+  function renderRecentEntries() {
+    const todayStr = new Date().toISOString().slice(0,10);
+    const todayEntries = usageHistory.filter(u => u.datetime.startsWith(todayStr));
+    const last10 = todayEntries.slice(-10);
+    recentEntriesTableBody.innerHTML = "";
+    last10.forEach((entry, i) => {
+      const dt = new Date(entry.datetime);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${i+1}</td>
+        <td>${entry.name}</td>
+        <td>${entry.level}</td>
+        <td>${dt.toLocaleTimeString('th-TH')}</td>
+      `;
+      recentEntriesTableBody.appendChild(tr);
+    });
+  }
+  renderRecentEntries();
+
+  studentLoginForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const id = studentIdInput.value.trim();
+    if (!id) return alert("กรุณากรอกรหัสประจำตัวนักเรียน");
+    if (!studentsData[id]) {
+      alert("ไม่พบข้อมูลนักเรียนในระบบ");
+      return;
+    }
+    const now = new Date();
+    usageHistory.push({
+      studentId: id,
+      name: studentsData[id].name,
+      level: studentsData[id].level,
+      datetime: now.toISOString()
+    });
+    if (usageHistory.length > 1000) {
+      usageHistory.shift(); // เก็บแค่ 1000 รายการล่าสุด
+    }
+    saveUsageHistory();
+    renderRecentEntries();
+    alert(`ลงชื่อเข้าใช้สำเร็จ\nชื่อ: ${studentsData[id].name}\nระดับชั้น: ${studentsData[id].level}\nเวลา: ${now.toLocaleTimeString('th-TH')}`);
+    studentLoginForm.reset();
+  });
+
+  // หน้า แอดมินล็อกอิน
+  const adminLoginForm = document.getElementById("adminLoginForm");
+  const adminPassword = document.getElementById("adminPassword");
+  const adminLoginStatus = document.getElementById("adminLoginStatus");
+
+  adminLoginForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (adminPassword.value === adminPasswordStored) {
+      isAdminLoggedIn = true;
+      localStorage.setItem("isAdminLoggedIn", "true");  // บันทึกสถานะล็อกอิน
+      adminLoginStatus.textContent = "เข้าสู่ระบบสำเร็จ!";
+      adminLoginStatus.style.color = "green";
+      adminPassword.value = "";
+      // แสดงแท็บ admin
+      showAdminTabs();
+      showTab("adminAddStudent");
+      renderReport();
+    } else {
+      adminLoginStatus.textContent = "รหัสผ่านไม่ถูกต้อง";
+      adminLoginStatus.style.color = "red";
+    }
+  });
+
+  function showAdminTabs() {
+    document.querySelectorAll("nav button[data-tab^='admin']").forEach(btn => {
+      btn.style.display = "block";
+    });
+  }
+
+  // หน้า แอดมินเพิ่มนักเรียน
+  const addStudentForm = document.getElementById("addStudentForm");
+  const addStudentStatus = document.createElement("p");
+  addStudentStatus.className = "status-msg";
+  addStudentForm.appendChild(addStudentStatus);
+
+  const addStudentId = document.getElementById("addStudentId");
+  const addStudentName = document.getElementById("addStudentName");
+  const addStudentLevel = document.getElementById("addStudentLevel");
+
+  addStudentForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const id = addStudentId.value.trim();
+    const name = addStudentName.value.trim();
+    const level = addStudentLevel.value;
+    if (!id || !name || !level) {
+      addStudentStatus.textContent = "กรุณากรอกข้อมูลให้ครบ";
+      addStudentStatus.style.color = "red";
+      return;
+    }
+    studentsData[id] = {name, level};
+    saveStudentsData();
+    addStudentStatus.textContent = `เพิ่มนักเรียน ${name} สำเร็จ`;
+    addStudentStatus.style.color = "green";
+    addStudentForm.reset();
+  });
+
+  // หน้า รายงานสรุป
+  const dailyDatePicker = document.getElementById("dailyDatePicker");
+  const monthlyMonthPicker = document.getElementById("monthlyMonthPicker");
+  const dailySummaryDiv = document.getElementById("dailySummary");
+  const monthlySummaryDiv = document.getElementById("monthlySummary");
+  const allHistoryTableBody = document.getElementById("allHistoryTableBody");
+
+  function setDefaultDateInputs() {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth()+1).padStart(2,"0");
+    const dd = String(now.getDate()).padStart(2,"0");
+    dailyDatePicker.value = `${yyyy}-${mm}-${dd}`;
+    monthlyMonthPicker.value = `${yyyy}-${mm}`;
+  }
+  setDefaultDateInputs();
+
+  function createSummaryText(countByLevel) {
+    if (Object.keys(countByLevel).length === 0) return "ไม่มีข้อมูลในช่วงเวลาที่เลือก";
+    let text = "";
+    for (const lvl of ["ม.1","ม.2","ม.3","ม.4","ม.5","ม.6"]) {
+      if (countByLevel[lvl]) {
+        text += `${lvl} เข้าใช้ ${countByLevel[lvl]} ครั้ง<br>`;
+      }
+    }
+    return text;
+  }
+
+  function renderDailySummary(dateStr) {
+    const filtered = usageHistory.filter(u => u.datetime.startsWith(dateStr));
+    const countByLevel = {};
+    filtered.forEach(u => {
+      countByLevel[u.level] = (countByLevel[u.level] || 0) + 1;
+    });
+    dailySummaryDiv.innerHTML = "<strong>สรุปรายวัน (" + dateStr + ")</strong><br>" + createSummaryText(countByLevel);
+  }
+
+  function renderMonthlySummary(monthStr) {
+    const filtered = usageHistory.filter(u => u.datetime.startsWith(monthStr));
+    const countByLevel = {};
+    filtered.forEach(u => {
+      countByLevel[u.level] = (countByLevel[u.level] || 0) + 1;
+    });
+    monthlySummaryDiv.innerHTML = "<strong>สรุปรายเดือน (" + monthStr + ")</strong><br>" + createSummaryText(countByLevel);
+  }
+
+  dailyDatePicker.addEventListener("change", () => {
+    renderDailySummary(dailyDatePicker.value);
+  });
+  monthlyMonthPicker.addEventListener("change", () => {
+    renderMonthlySummary(monthlyMonthPicker.value);
+  });
+
+  function renderReport() {
+    if (!isAdminLoggedIn) return;
+    // แสดงประวัติทั้งหมด เรียงจากล่าสุดขึ้นก่อน
+    allHistoryTableBody.innerHTML = "";
+    const sortedHistory = usageHistory.slice().sort((a,b) => new Date(b.datetime) - new Date(a.datetime));
+    sortedHistory.forEach(h => {
+      const tr = document.createElement("tr");
+      const dt = new Date(h.datetime);
+      tr.innerHTML = `
+        <td data-label="เวลาเข้าใช้">${dt.toLocaleString("th-TH")}</td>
+        <td data-label="รหัสนักเรียน">${h.studentId}</td>
+        <td data-label="ชื่อ">${h.name}</td>
+        <td data-label="ระดับชั้น">${h.level}</td>
+      `;
+      allHistoryTableBody.appendChild(tr);
+    });
+    // แสดงสรุปตามวันที่และเดือนปัจจุบัน
+    renderDailySummary(dailyDatePicker.value);
+    renderMonthlySummary(monthlyMonthPicker.value);
+  }
+
+  // อัปโหลดโลโก้
+  const logoUploader = document.getElementById("logoUploader");
+  const logoStatus = document.getElementById("logoStatus");
+
+  logoUploader.addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt){
+      logoBase64 = evt.target.result;
+      localStorage.setItem("libraryLogoBase64", logoBase64);
+      displayLogo();
+      logoStatus.textContent = "อัปโหลดโลโก้สำเร็จ!";
+      logoStatus.style.color = "green";
+    }
+    reader.readAsDataURL(file);
+  });
+
+  // ฟังก์ชันเปลี่ยนรหัสผ่านแอดมิน
+  const changePasswordForm = document.getElementById("changePasswordForm");
+  const currentAdminPassword = document.getElementById("currentAdminPassword");
+  const newAdminPassword = document.getElementById("newAdminPassword");
+  const confirmNewAdminPassword = document.getElementById("confirmNewAdminPassword");
+  const changePasswordStatus = document.getElementById("changePasswordStatus");
+
+  changePasswordForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (currentAdminPassword.value !== adminPasswordStored) {
+      changePasswordStatus.textContent = "รหัสผ่านปัจจุบันไม่ถูกต้อง";
+      changePasswordStatus.style.color = "red";
+      return;
+    }
+    if (newAdminPassword.value.length < 4) {
+      changePasswordStatus.textContent = "รหัสผ่านใหม่ต้องมีความยาวอย่างน้อย 4 ตัวอักษร";
+      changePasswordStatus.style.color = "red";
+      return;
+    }
+    if (newAdminPassword.value !== confirmNewAdminPassword.value) {
+      changePasswordStatus.textContent = "รหัสผ่านใหม่และยืนยันไม่ตรงกัน";
+      changePasswordStatus.style.color = "red";
+      return;
+    }
+    // เปลี่ยนรหัสผ่าน
+    adminPasswordStored = newAdminPassword.value;
+    localStorage.setItem("adminPassword", adminPasswordStored);
+    changePasswordStatus.textContent = "เปลี่ยนรหัสผ่านสำเร็จ!";
+    changePasswordStatus.style.color = "green";
+    // เคลียร์ฟอร์ม
+    currentAdminPassword.value = "";
+    newAdminPassword.value = "";
+    confirmNewAdminPassword.value = "";
+  });
+
+  // โหลดสถานะล็อกอินแอดมินจาก localStorage ตอนเริ่มต้น
+  isAdminLoggedIn = localStorage.getItem("isAdminLoggedIn") === "true";
+
+  if (isAdminLoggedIn) {
+    showAdminTabs();
+    showTab("adminAddStudent");
+    renderReport();
+  }
+
+  // ฟังก์ชัน logout
+  function adminLogout() {
+    isAdminLoggedIn = false;
+    localStorage.removeItem("isAdminLoggedIn");
+    showTab("adminLogin");
+    // ซ่อนแท็บ admin
+    document.querySelectorAll("nav button[data-tab^='admin']").forEach(btn => {
+      btn.style.display = "none";
+    });
+  }
+
+  // สร้างปุ่ม Logout ในหน้าเพิ่มนักเรียน
+  const adminAddStudentSection = document.getElementById("adminAddStudent");
+  const logoutBtn = document.createElement("button");
+  logoutBtn.textContent = "ออกจากระบบ";
+  logoutBtn.style = "background:#d15a5a; margin-top:15px; padding:10px 20px; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-size:1rem;";
+  logoutBtn.addEventListener("click", adminLogout);
+  adminAddStudentSection.appendChild(logoutBtn);
+
+</script>
+
+</body>
+</html>
+index.html
+กำลังแสดง index.html
